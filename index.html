@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Claudio Brandão — Artista Visual · Cinema, Fotografia, Motion, 3D &amp; IA</title>
+    <meta
+      name="description"
+      content="Portfólio de Claudio Brandão — Artista visual multimídia com atuação em Cinema, Fotografia, Motion, 3D e Imagens por IA."
+    />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,300;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23070709'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23d92d20'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Subtle Cinematic Film Grain & Scroll Progress -->
+    <div class="film-grain" aria-hidden="true"></div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- Header -->
+    <header class="site-header" id="siteHeader">
+      <div class="container header-inner">
+        <a href="#inicio" class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-name">Claudio Brandão</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Navegação principal">
+          <a href="#obras">Obras</a>
+          <a href="#retrato">(re)trato</a>
+          <a href="#sobre">Trajetória</a>
+          <a href="#contato" class="nav-cta">Contato</a>
+        </nav>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Abrir menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================= HERO ================= -->
+      <section class="hero" id="inicio">
+        <div class="hero-backdrop" aria-hidden="true">
+          <img src="assets/retrato/retrato-10.jpg" alt="" />
+        </div>
+        <div class="hero-vignette" aria-hidden="true"></div>
+
+        <div class="container">
+          <div class="hero-content">
+            <div class="hero-meta">
+              <span class="rec-dot" aria-hidden="true"></span>
+              <span>Rio de Janeiro · Artista Visual Multimídia</span>
+            </div>
+
+            <h1 class="hero-title">
+              Claudio<br />
+              <em>Brandão</em>
+            </h1>
+
+            <p class="hero-lead">
+              Investigação e direção de imagens digitais nos territórios do
+              <strong>Cinema</strong>, da <strong>Fotografia</strong>, do
+              <strong>Motion</strong>, do <strong>3D</strong> e das novas gerações de
+              <strong>Imagens por IA</strong>.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#obras" class="btn btn-primary">Explorar Obras</a>
+              <button type="button" class="btn btn-ghost" id="heroWatchBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+                Assistir Seleção
+              </button>
+            </div>
+          </div>
+
+          <!-- 6 Eixos Quick Access -->
+          <div class="hero-pillars" aria-label="Acesso rápido aos 6 eixos">
+            <button type="button" class="hero-pillar-btn" data-jump-pillar="cinema">
+              <span class="hero-pillar-num">01</span>
+              <span class="hero-pillar-name">Cinema</span>
+            </button>
+            <button type="button" class="hero-pillar-btn" data-jump-pillar="fotografia">
+              <span class="hero-pillar-num">02</span>
+              <span class="hero-pillar-name">Fotografia</span>
+            </button>
+            <button type="button" class="hero-pillar-btn" data-jump-pillar="motion">
+              <span class="hero-pillar-num">03</span>
+              <span class="hero-pillar-name">Motion</span>
+            </button>
+            <button type="button" class="hero-pillar-btn" data-jump-pillar="3d">
+              <span class="hero-pillar-num">04</span>
+              <span class="hero-pillar-name">3D</span>
+            </button>
+            <button type="button" class="hero-pillar-btn" data-jump-pillar="ia">
+              <span class="hero-pillar-num">05</span>
+              <span class="hero-pillar-name">IA Generativa</span>
+            </button>
+            <button type="button" class="hero-pillar-btn" data-jump-pillar="outros">
+              <span class="hero-pillar-num">06</span>
+              <span class="hero-pillar-name">Outros</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 6 EIXOS / OBRAS ================= -->
+      <section class="section" id="obras">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <span class="eyebrow">Acervo Selecionado · 01 — 06</span>
+              <h2 class="section-title">Seis eixos da imagem</h2>
+            </div>
+            <p class="section-desc">
+              Filtre por disciplina para assistir diretamente aos filmes do YouTube e Vimeo ou
+              explorar séries fotográficas, projetos de IA e direção visual.
+            </p>
+          </div>
+
+          <div class="filter-bar reveal" id="filterBar" role="tablist" aria-label="Filtrar obras por eixo"></div>
+
+          <div class="works-grid" id="worksGrid"></div>
+        </div>
+      </section>
+
+      <!-- ================= DESTAQUE AUTORAL: (RE)TRATO ================= -->
+      <section class="section retrato-section" id="retrato">
+        <div class="container">
+          <div class="retrato-header-grid reveal">
+            <div>
+              <span class="eyebrow">Projeto Fotográfico Autoral</span>
+              <h2 class="retrato-logotype">(<span>re</span>)trato</h2>
+              <p class="retrato-sub">Experimentações Fotográficas</p>
+            </div>
+            <div>
+              <p class="retrato-manifesto">
+                “Interseções entre imagem e cultura, utilizando a arte fotográfica para registrar a
+                pluralidade sociocultural brasileira através dos diferentes corpos fotografados.”
+              </p>
+              <a
+                href="https://retratoexperimentacoes.46graus.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-ghost"
+              >
+                Visitar plataforma (re)trato ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="retrato-gallery" id="retratoGallery"></div>
+        </div>
+      </section>
+
+      <!-- ================= SOBRE / TRAJETÓRIA ================= -->
+      <section class="section" id="sobre">
+        <div class="container">
+          <div class="about-grid">
+            <div class="reveal">
+              <span class="eyebrow">Sobre o Artista</span>
+              <h2 class="about-quote">
+                Entre a câmera cinematográfica, o estúdio fotográfico e a
+                <em>fronteira digital</em>.
+              </h2>
+              <div class="about-text">
+                <p>
+                  <strong>Claudio Brandão</strong> é artista visual multimídia, formado em
+                  <strong>Direção Cinematográfica</strong> pela Escola de Cinema Darcy Ribeiro e
+                  graduando em <strong>Artes Visuais (Licenciatura)</strong> pela UERJ, com
+                  aprofundamento em Fotografia, Design, Motion, 3D e Imagens Generativas por IA.
+                </p>
+                <p>
+                  Atuou como diretor de fotografia em <strong>2 longas-metragens</strong> e mais de
+                  <strong>30 curtas</strong> exibidos em festivais nacionais e internacionais.
+                  Entre 2008 e 2020, gerenciou a produtora <strong>CONTRA3</strong>, liderando
+                  projetos institucionais e publicitários para grandes marcas.
+                </p>
+                <p>
+                  Dirige o projeto autoral <strong>(re)trato — experimentações</strong>, integrou a
+                  instalação multimídia <strong>Ocupação Refúgio</strong> no Sesc Quitandinha
+                  (Petrópolis-RJ) e ministrou a oficina
+                  <strong>Projeto Gráfico para o Audiovisual</strong> pelo edital Cultura Presente
+                  nas Redes 2 (SECEC/RJ).
+                </p>
+              </div>
+            </div>
+
+            <div class="reveal">
+              <div class="stats-grid">
+                <div class="stat-box">
+                  <div class="stat-value">2+</div>
+                  <div class="stat-label">Longas-metragens</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-value">30+</div>
+                  <div class="stat-label">Curtas em festivais</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-value">12</div>
+                  <div class="stat-label">Anos à frente da CONTRA3</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-value">06</div>
+                  <div class="stat-label">Eixos de imagem digital</div>
+                </div>
+              </div>
+
+              <div class="milestones">
+                <div class="milestone-row">
+                  <span class="milestone-year">ATUAL</span>
+                  <div class="milestone-desc">
+                    <strong>Cinema, Fotografia, Motion, 3D &amp; IA</strong>
+                    <span>Direção autoral do projeto (re)trato e pesquisa em imagem generativa</span>
+                  </div>
+                </div>
+                <div class="milestone-row">
+                  <span class="milestone-year">2022</span>
+                  <div class="milestone-desc">
+                    <strong>SECEC/RJ — Cultura Presente nas Redes 2</strong>
+                    <span>Oficina de Projeto Gráfico para o Audiovisual</span>
+                  </div>
+                </div>
+                <div class="milestone-row">
+                  <span class="milestone-year">2021</span>
+                  <div class="milestone-desc">
+                    <strong>Ocupação Refúgio — Sesc Quitandinha</strong>
+                    <span>Instalação multimídia selecionada (Petrópolis-RJ)</span>
+                  </div>
+                </div>
+                <div class="milestone-row">
+                  <span class="milestone-year">2008–2020</span>
+                  <div class="milestone-desc">
+                    <strong>Produtora CONTRA3</strong>
+                    <span>Gestão, direção e produção audiovisual institucional</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="clients-strip reveal">
+            <p class="clients-label">Clientes, Produtoras &amp; Instituições</p>
+            <div class="clients-list">
+              <span>Coca-Cola</span>
+              <span>Lubrax</span>
+              <span>Eneva</span>
+              <span>B. Braun</span>
+              <span>Canal Like</span>
+              <span>GS1</span>
+              <span>Norsul</span>
+              <span>OAB</span>
+              <span>SuperVia</span>
+              <span>Museu de Arte do Rio (MAR)</span>
+              <span>Sesc Quitandinha</span>
+              <span>Verama Filmes</span>
+              <span>People’s Palace Projects</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CONTATO / FOOTER ================= -->
+      <section class="contact-section" id="contato">
+        <div class="container">
+          <div class="contact-card reveal">
+            <span class="eyebrow">Contato &amp; Novos Projetos</span>
+            <h2 class="contact-title">Vamos criar a próxima <em>imagem</em>.</h2>
+            <p class="contact-desc">
+              Disponível para direção de fotografia, direção audiovisual, séries fotográficas,
+              motion, 3D, direção de arte com IA e projetos culturais.
+            </p>
+
+            <div class="contact-actions">
+              <a href="mailto:contato@claudiobrandao.com" class="btn btn-primary">
+                Enviar E-mail
+              </a>
+              <a
+                href="https://retratoexperimentacoes.46graus.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-ghost"
+              >
+                Projeto (re)trato ↗
+              </a>
+            </div>
+
+            <div class="pdf-links">
+              <a
+                href="PDFs/Portfolio 2023 - Claudio Brandão_LOW.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Baixar Portfólio PDF ↗
+              </a>
+              <a
+                href="PDFs/portfolio (re)trato.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Baixar Dossiê (re)trato PDF ↗
+              </a>
+            </div>
+          </div>
+
+          <footer class="footer-bottom">
+            <span>© 2026 Claudio Brandão · Artista Visual</span>
+            <span>Cinema · Fotografia · Motion · 3D · IA · Outros</span>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= THEATER MODAL ================= -->
+    <div class="modal" id="mediaModal" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="modal-dialog">
+        <div class="modal-topbar">
+          <span class="modal-eyebrow" id="modalEyebrow">OBRA</span>
+          <button type="button" class="modal-close" id="modalClose" aria-label="Fechar janela">
+            ×
+          </button>
+        </div>
+
+        <div class="modal-stage" id="modalStage"></div>
+
+        <div class="modal-footer">
+          <div class="modal-info">
+            <h3 id="modalTitle"></h3>
+            <p id="modalSubtitle"></p>
+          </div>
+          <a
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-ghost"
+            id="modalExternal"
+          >
+            Abrir original ↗
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>
