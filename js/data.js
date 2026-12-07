@@ -169,8 +169,8 @@ const WORKS = [
     year: '2023',
     credits: 'Direção e Fotografia: Claudio Brandão · Projeto (re)trato',
     mediaType: 'image',
-    thumb: 'assets/retrato/retrato-10.jpg',
-    fullImage: 'assets/retrato/retrato-10.jpg',
+    thumb: 'assets/images/retrato/retrato-10.jpg',
+    fullImage: 'assets/images/retrato/retrato-10.jpg',
     externalUrl: 'https://retratoexperimentacoes.46graus.com/',
     featured: true,
   },
@@ -183,8 +183,8 @@ const WORKS = [
     year: '2023',
     credits: 'Direção e Fotografia: Claudio Brandão · Projeto (re)trato',
     mediaType: 'image',
-    thumb: 'assets/retrato/retrato-06.jpg',
-    fullImage: 'assets/retrato/retrato-06.jpg',
+    thumb: 'assets/images/retrato/retrato-06.jpg',
+    fullImage: 'assets/images/retrato/retrato-06.jpg',
     externalUrl: 'https://retratoexperimentacoes.46graus.com/',
   },
   {
@@ -196,8 +196,8 @@ const WORKS = [
     year: '2023',
     credits: 'Direção e Fotografia: Claudio Brandão · Projeto (re)trato',
     mediaType: 'image',
-    thumb: 'assets/retrato/retrato-04.jpg',
-    fullImage: 'assets/retrato/retrato-04.jpg',
+    thumb: 'assets/images/retrato/retrato-04.jpg',
+    fullImage: 'assets/images/retrato/retrato-04.jpg',
     externalUrl: 'https://retratoexperimentacoes.46graus.com/',
   },
   {
@@ -209,8 +209,8 @@ const WORKS = [
     year: '2023',
     credits: 'Direção e Fotografia: Claudio Brandão · Projeto (re)trato',
     mediaType: 'image',
-    thumb: 'assets/retrato/retrato-05.jpg',
-    fullImage: 'assets/retrato/retrato-05.jpg',
+    thumb: 'assets/images/retrato/retrato-05.jpg',
+    fullImage: 'assets/images/retrato/retrato-05.jpg',
     externalUrl: 'https://retratoexperimentacoes.46graus.com/',
   },
   {
@@ -222,8 +222,8 @@ const WORKS = [
     year: '2023',
     credits: 'Direção e Fotografia: Claudio Brandão · Projeto (re)trato',
     mediaType: 'image',
-    thumb: 'assets/retrato/retrato-01.jpg',
-    fullImage: 'assets/retrato/retrato-01.jpg',
+    thumb: 'assets/images/retrato/retrato-01.jpg',
+    fullImage: 'assets/images/retrato/retrato-01.jpg',
     externalUrl: 'https://retratoexperimentacoes.46graus.com/',
   },
 
@@ -424,16 +424,16 @@ const WORKS = [
 ];
 
 const RETRATO_SERIES = [
-  { src: 'assets/retrato/retrato-10.jpg', title: '(re)trato I', note: 'Performance & Contraste' },
-  { src: 'assets/retrato/retrato-01.jpg', title: '(re)trato II', note: 'Oráculo & Cristal' },
-  { src: 'assets/retrato/retrato-06.jpg', title: '(re)trato III', note: 'Maracá & Ocre' },
-  { src: 'assets/retrato/retrato-04.jpg', title: '(re)trato IV', note: 'Silêncio & Presença' },
-  { src: 'assets/retrato/retrato-05.jpg', title: '(re)trato V', note: 'Arcano XX' },
-  { src: 'assets/retrato/retrato-09.jpg', title: '(re)trato VI', note: 'Rito & Olhar' },
-  { src: 'assets/retrato/retrato-02.jpg', title: '(re)trato VII', note: 'Quartzo Rosa' },
-  { src: 'assets/retrato/retrato-03.jpg', title: '(re)trato VIII', note: 'Renda & Vermelho' },
-  { src: 'assets/retrato/retrato-07.jpg', title: '(re)trato IX', note: 'Brilho & Azul' },
-  { src: 'assets/retrato/retrato-08.jpg', title: '(re)trato X', note: 'Adorno & Identidade' },
+  { src: 'assets/images/retrato/retrato-10.jpg', title: '(re)trato I', note: 'Performance & Contraste' },
+  { src: 'assets/images/retrato/retrato-01.jpg', title: '(re)trato II', note: 'Oráculo & Cristal' },
+  { src: 'assets/images/retrato/retrato-06.jpg', title: '(re)trato III', note: 'Maracá & Ocre' },
+  { src: 'assets/images/retrato/retrato-04.jpg', title: '(re)trato IV', note: 'Silêncio & Presença' },
+  { src: 'assets/images/retrato/retrato-05.jpg', title: '(re)trato V', note: 'Arcano XX' },
+  { src: 'assets/images/retrato/retrato-09.jpg', title: '(re)trato VI', note: 'Rito & Olhar' },
+  { src: 'assets/images/retrato/retrato-02.jpg', title: '(re)trato VII', note: 'Quartzo Rosa' },
+  { src: 'assets/images/retrato/retrato-03.jpg', title: '(re)trato VIII', note: 'Renda & Vermelho' },
+  { src: 'assets/images/retrato/retrato-07.jpg', title: '(re)trato IX', note: 'Brilho & Azul' },
+  { src: 'assets/images/retrato/retrato-08.jpg', title: '(re)trato X', note: 'Adorno & Identidade' },
 ];
 
 window.PORTFOLIO_DATA = { PILLARS, WORKS, RETRATO_SERIES };

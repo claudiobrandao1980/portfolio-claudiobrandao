@@ -1,0 +1,17 @@
+{
+  "name": "portfolio-claudiobrandao",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "tunnel": "cloudflared tunnel --url http://localhost:5173",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "vite build && wrangler deploy"
+  },
+  "devDependencies": {
+    "cloudflared": "^0.7.3",
+    "vite": "^6.0.0"
+  }
+}
