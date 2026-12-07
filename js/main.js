@@ -5,6 +5,33 @@ const state = {
   activePillar: 'todos',
 };
 
+// Security helpers: prevent DOM XSS and restrict external URLs to http(s)
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function safeUrl(url) {
+  if (!url) return '';
+  try {
+    const parsed = new URL(url, window.location.origin);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed.href;
+    }
+  } catch {
+    return '';
+  }
+  return '';
+}
+
+function safeMediaId(id) {
+  return String(id ?? '').replace(/[^a-zA-Z0-9_-]/g, '');
+}
+
 // DOM Elements
 const header = document.getElementById('siteHeader');
 const progressBar = document.getElementById('scrollProgress');
@@ -66,21 +93,29 @@ function createWorkCard(work) {
       ? 'Em Curadoria'
       : work.tags[0] || 'Obra';
 
+  const safeTitle = escapeHtml(work.title);
+  const safeSubtitle = escapeHtml(work.subtitle);
+  const safeCredits = escapeHtml(work.credits);
+  const safeTags = escapeHtml(work.tags.join(' · '));
+  const safeYear = escapeHtml(work.year);
+  const safeBadge = escapeHtml(badgeText);
+  const safeAccent = escapeHtml(work.accentLabel || work.tags.join(' · '));
+
   const mediaHtml = work.thumb
     ? `
       <img
-        src="${work.thumb}"
-        alt="${work.title}"
+        src="${escapeHtml(work.thumb)}"
+        alt="${safeTitle}"
         loading="lazy"
-        data-fallback="${work.fallbackThumb || ''}"
-        data-poster-label="${work.accentLabel || work.tags.join(' · ')}"
-        data-poster-title="${work.title}"
+        data-fallback="${escapeHtml(work.fallbackThumb || '')}"
+        data-poster-label="${safeAccent}"
+        data-poster-title="${safeTitle}"
       />
     `
     : `
       <div class="work-poster-fallback">
-        <span class="poster-label">${work.accentLabel || work.tags.join(' · ')}</span>
-        <span class="poster-title">${work.title}</span>
+        <span class="poster-label">${safeAccent}</span>
+        <span class="poster-title">${safeTitle}</span>
       </div>
     `;
 
@@ -93,20 +128,20 @@ function createWorkCard(work) {
     : '';
 
   return `
-    <article class="work-card" data-id="${work.id}" tabindex="0" role="button" aria-label="Abrir ${work.title}">
+    <article class="work-card" data-id="${escapeHtml(work.id)}" tabindex="0" role="button" aria-label="Abrir ${safeTitle}">
       <div class="work-media">
-        <span class="work-overlay-badge">${badgeText}</span>
+        <span class="work-overlay-badge">${safeBadge}</span>
         ${mediaHtml}
         ${playButtonHtml}
       </div>
       <div class="work-body">
         <div class="work-meta-row">
-          <span>${work.tags.join(' · ')}</span>
-          <span>${work.year}</span>
+          <span>${safeTags}</span>
+          <span>${safeYear}</span>
         </div>
-        <h3 class="work-title">${work.title}</h3>
-        <p class="work-subtitle">${work.subtitle}</p>
-        <div class="work-credits">${work.credits}</div>
+        <h3 class="work-title">${safeTitle}</h3>
+        <p class="work-subtitle">${safeSubtitle}</p>
+        <div class="work-credits">${safeCredits}</div>
       </div>
     </article>
   `;
@@ -229,22 +264,24 @@ function openWorkModal(work) {
   }
 
   if (work.mediaType === 'youtube') {
+    const ytId = safeMediaId(work.youtubeId);
     modalStage.innerHTML = `
       <div class="modal-video-wrap">
         <iframe
-          src="https://www.youtube-nocookie.com/embed/${work.youtubeId}?autoplay=1&rel=0&modestbranding=1"
-          title="${work.title}"
+          src="https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0&modestbranding=1"
+          title="${escapeHtml(work.title)}"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowfullscreen
         ></iframe>
       </div>
     `;
   } else if (work.mediaType === 'vimeo') {
+    const vimeoId = safeMediaId(work.vimeoId);
     modalStage.innerHTML = `
       <div class="modal-video-wrap">
         <iframe
-          src="https://player.vimeo.com/video/${work.vimeoId}?autoplay=1&title=0&byline=0&portrait=0"
-          title="${work.title}"
+          src="https://player.vimeo.com/video/${vimeoId}?autoplay=1&title=0&byline=0&portrait=0"
+          title="${escapeHtml(work.title)}"
           allow="autoplay; fullscreen; picture-in-picture"
           allowfullscreen
         ></iframe>
@@ -253,7 +290,7 @@ function openWorkModal(work) {
   } else if (work.mediaType === 'image' && work.fullImage) {
     modalStage.innerHTML = `
       <div class="modal-image-wrap">
-        <img src="${work.fullImage}" alt="${work.title}" />
+        <img src="${escapeHtml(work.fullImage)}" alt="${escapeHtml(work.title)}" />
       </div>
     `;
     const img = modalStage.querySelector('img');
