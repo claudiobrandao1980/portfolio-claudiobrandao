@@ -6,7 +6,6 @@
 
 (() => {
 const PILLARS = [
-  { id: 'todos', label: 'Todos os Eixos', code: '00' },
   { id: 'cinema', label: 'Cinema', code: '01' },
   { id: 'fotografia', label: 'Fotografia', code: '02' },
   { id: 'motion', label: 'Motion', code: '03' },

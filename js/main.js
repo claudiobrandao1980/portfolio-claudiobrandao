@@ -2,7 +2,7 @@
 const { PILLARS, WORKS, RETRATO_SERIES } = window.PORTFOLIO_DATA;
 
 const state = {
-  activePillar: 'todos',
+  activePillar: 'cinema',
 };
 
 // Security helpers: prevent DOM XSS and restrict external URLs to http(s)
