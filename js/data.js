@@ -228,6 +228,29 @@ const WORKS = [
 
   // ===================== 03. MOTION =====================
   {
+    id: 'motion-rio-capital-livro',
+    title: 'Rio, Capital Mundial do Livro',
+    subtitle: 'Conteúdo audiovisual e motion para telão de grande evento',
+    pillar: 'motion',
+    tags: ['Motion Design', 'Telão / Live Marketing'],
+    year: '2025',
+    credits: 'Agência STA (Holding In.pacto) · Equipe dedicada de conteúdo de palco',
+    mediaType: 'placeholder',
+    accentLabel: 'MOTION · TELÃO DE PALCO',
+    featured: true,
+  },
+  {
+    id: 'motion-videos-conceito',
+    title: 'Vídeos Conceito & Animação de Key Visual',
+    subtitle: 'Edição narrativa, letterings, trilha emocional e revelação de KV',
+    pillar: 'motion',
+    tags: ['Vídeo Conceito', 'Animação de KV'],
+    year: '2023–2026',
+    credits: 'Live Marketing · Agências Gaia, STA Comunicação e TagLive',
+    mediaType: 'placeholder',
+    accentLabel: 'LIVE MARKETING · KV & MOTION',
+  },
+  {
     id: 'motion-coca-cola',
     title: 'Coca-Cola Summit — Motion & Ritmo',
     subtitle: 'Tipografia cinética e edição',
@@ -254,17 +277,6 @@ const WORKS = [
     externalUrl: 'https://youtu.be/1I_tMyvRmgc',
     thumb: ytThumbMax('1I_tMyvRmgc'),
     fallbackThumb: ytThumb('1I_tMyvRmgc'),
-  },
-  {
-    id: 'motion-curadoria',
-    title: 'Showreel Motion & Experimentos',
-    subtitle: 'Espaço reservado para novas peças de Motion Design',
-    pillar: 'motion',
-    tags: ['Em Curadoria', 'Showreel'],
-    year: '2025–2026',
-    credits: 'Adicione o link do YouTube/Vimeo em data.js para exibir aqui',
-    mediaType: 'placeholder',
-    accentLabel: 'MOTION · SHOWREEL',
   },
 
   // ===================== 04. 3D =====================
